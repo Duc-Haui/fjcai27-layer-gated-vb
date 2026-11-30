@@ -1,0 +1,9 @@
+{
+    "narrativeqa": 13.23,
+    "multifieldqa_en_test": 19.04,
+    "qasper": 14.48,
+    "narrativeqa_val": 11.01,
+    "qasper_val": 9.85,
+    "multifieldqa_en_val": 26.44,
+    "multifieldqa_en": 21.51
+}
