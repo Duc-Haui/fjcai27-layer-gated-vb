@@ -1,0 +1,36 @@
+[moc] pred_s{seed}_thr   [cau hinh] pred_E1_b0_g{gamma}_s{seed}-bn_thr_gl{layers}
+[root] /home/mtahackathon/Desktop/DucDang/SqueezedAttention-main/SqueezedAttention-main/LongBench
+[layers] moi layer  [seeds] ['0', '1', '2']  [muc nen] [90]
+O = hieu F1 (x100) cua cau hinh tru moc gamma=0, cung seed, trung binh 3 seed. Duong = tot hon.
+
+===== VAL (dung de CHON gamma) =====
+
+----- F1 tuyet doi (val), TB 3 seed -----
+tap                     nen    g=0 (moc)          g=2
+qasper_val              90%       11.03        11.32*
+narrativeqa_val         90%       13.39*       13.10 
+mfqa_val                90%       27.52        29.44*
+TB moi o                          17.31        17.95 
+(* = cao nhat dong; TB moi o chi tinh khi cot nao cung du)
+
+----- So voi Full KV (val) -----
+  F1 dap an: Full / SQ(g=0) / g -> thu hep = (g - SQ) / (Full - SQ)
+  Do gan Full KV = F1(cau tra loi, cau tra loi Full KV) x100, TB seed; hieu theo cap + 95% CI
+  tap                     nen  F1 Full   F1 SQ   F1 g=2  thu hep   gan SQ  gan g=2         hieu [95% CI]
+  qasper_val              90%    12.74   11.03    11.32      17%    40.34    41.00   +0.66 [-0.70,+2.06]
+  narrativeqa_val         90%    16.49   13.39    13.10      -9%    53.28    55.79   +2.52 [+0.90,+4.22]
+  mfqa_val                90%    32.99   27.52    29.44      35%    40.87    45.83   +4.96 [+1.68,+8.25]
+  >>> Do gan Full KV, g=2 so voi SQ, TB moi o: +2.71  95% CI [+1.40, +4.03]  p=0.000  (GAN Full KV hon)
+
+----- Hieu F1 so voi g=0 (theo cap cung seed) -----
+tap                     nen       g=2
+qasper_val              90%     +0.29
+narrativeqa_val         90%     -0.29
+mfqa_val                90%     +1.92
+TB moi o                        +0.64
+SE                               0.59
+95% CI                        [-0.6,+1.8]
+
+Tot nhat: g=2 (TB +0.64, SE 0.59). Quy tac 1-SE: cac g >= +0.05: ['2']
+>>> CHON g = 2   (95% CI hieu TB tren val: [-0.56, +1.79])
+>>> Buoc tiep: python3 kiem_tra_gamma_layer.py --bao_cao_test 2

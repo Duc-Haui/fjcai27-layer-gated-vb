@@ -1,0 +1,21 @@
+[root] /home/mtahackathon/Desktop/DucDang/SqueezedAttention-main/SqueezedAttention-main/LongBench
+[tap] qasper_val narrativeqa_val multifieldqa_en_val  [nen] 0.9  [seed] 0 1 2  -> 1350 cau (tinh ca seed)
+
+ty le cau loi (%)          g=0       g=2   Full KV
+bat_ky                   68.07     67.41     63.56
+rong                      0.67      0.67      0.22
+lap                      33.70     33.11     28.67
+qua_dai                  34.07     35.19     37.33
+lac_de                   35.33     33.63     29.33
+
+So theo cap cung cau (McNemar): chi moc loi / chi gamma loi / p
+  g=2        50 / 41      p = 0.4018   (gamma it loi hon)
+
+Theo tung loai loi (McNemar): chi moc / chi gamma / p
+                                 g=2
+rong             0 /    0  p=1.000
+lap             63 /   55  p=0.519
+qua_dai         38 /   53  p=0.142
+lac_de          42 /   19  p=0.004
+
+Luu y: quy tac gan nhan la heuristic; doc vai cau trong mau_cau.md de kiem tra nhan co dung khong.
