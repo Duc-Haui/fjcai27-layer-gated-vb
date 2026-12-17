@@ -1,0 +1,14 @@
+Offline clustering (s/context)    & $0.75$ & $0.75$ & $+0.7\%$ \\
+Prefill (ms)                      & $885.0$ & $888.1$ & $+0.3\%$ \\
+Decoding (ms/token)               & $52.3$ & $53.4$ & $+2.0\%$ \\
+End-to-end, $32$ tokens (ms)      & $2506$ & $2542$ & $+1.4\%$ \\
+Peak VRAM (MiB)                   & $5408$ & $5408$ & $0.0\%$ \\
+Peak host memory (MiB)            & $2023$ & $2020$ & $-0.1\%$ \\
+
+--- so de sua doan van Section 'Runtime and Memory Overhead' ---
+GPU Quadro RTX 5000, ngu canh 1023 token, attn eager, lap 20
+Gom cum: Squeezed 0.75±0.02 s, JKV 0.75±0.02 s (TB 9 context) -> x1.01
+prefill: sq 885.04±1.01 | jkv 888.11±1.59
+decode: sq 52.29±0.22 | jkv 53.35±0.58
+e2e: sq 2506.06±6.89 | jkv 2541.97±17.96
+All-KV decode 36.2 ms/token -> Squeezed cham x1.44, JKV cham x1.47
