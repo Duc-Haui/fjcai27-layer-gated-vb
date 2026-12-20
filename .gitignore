@@ -1,41 +1,88 @@
-# Large artefacts: always regenerated from code
-Clusters-*/
-LLaMA-2-7B-32K*/
+# =============================================================================
+# .gitignore - Layer-Gated Value-Variance Boosting (FJCAI 2027)
+# Luu y: file DA commit thi them vao day khong co tac dung, phai git rm --cached.
+# =============================================================================
+
+# --- Trong so model ----------------------------------------------------------
+/models/
+/LLaMA-2-7B-32K*/
+*.safetensors
+*.bin
 *.pt
 *.pth
-*.bin
-*.safetensors
 *.gguf
 
-# Logs, caches, backups
+# --- Cum, log (hang chuc GB, tao lai duoc bang scripts/) ---------------------
+Clusters-*/
+**/LongBench/logs*/
+**/scripts/logs_*/
+*-lim[0-9]*/
 *.log
+
+# --- Ket qua du doan: chi giu 13 thu muc bai bao dung (~19 MB) ---------------
+# (muon khong dua pred len git: xoa 13 dong "!" ben duoi)
+**/LongBench/pred_*/
+!**/LongBench/pred_baseline/
+!**/LongBench/pred_s0_thr/
+!**/LongBench/pred_s1_thr/
+!**/LongBench/pred_s2_thr/
+!**/LongBench/pred_s0_bgt/
+!**/LongBench/pred_s1_bgt/
+!**/LongBench/pred_s2_bgt/
+!**/LongBench/pred_E1_b0_g2_s0-bn_thr_gl0-1/
+!**/LongBench/pred_E1_b0_g2_s1-bn_thr_gl0-1/
+!**/LongBench/pred_E1_b0_g2_s2-bn_thr_gl0-1/
+!**/LongBench/pred_E1_b0_g4_s0_bgt_gl0-1/
+!**/LongBench/pred_E1_b0_g4_s1_bgt_gl0-1/
+!**/LongBench/pred_E1_b0_g4_s2_bgt_gl0-1/
+
+# --- Tap validation tao bang tao_tap_valid.py (chi commit cach chia MFQA) ----
+**/LongBench/data_val/*
+!**/LongBench/data_val/multifieldqa_en_split.json
+
+# --- Python, moi truong, IDE -------------------------------------------------
 __pycache__/
 *.py[cod]
 *.egg-info/
 build/
 dist/
 .ipynb_checkpoints/
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+.cache/
+datasets_cache/
+.env
+
+# --- File sao luu, ban va ----------------------------------------------------
 *.bak
+*.bak[0-9]*
 *.bak_*
 *.orig
 *.rej
+*.patch
 
-# Local and OS files
-.env
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+# --- Ban thao bai bao, luan van, tai lieu rieng ------------------------------
+/*.pdf
+/Claude outputs/
 CLAUDE.md
-
-# Office/draft files (the paper lives outside this repo)
-*.xlsx
 *.docx
+*.pptx
+*.xlsx
 
-# LongBench: keep the predictions the paper uses (pred_baseline, pred_s*, pred_E1_b0_*),
-# drop smoke-test runs and anything else
-SqueezedAttention-main/LongBench/pred_*-lim*/
-SqueezedAttention-main/LongBench/logs_*/
-SqueezedAttention-main/ket_qua_*.jsonl
-**/LongBench/data_val/*
-!**/LongBench/data_val/multifieldqa_en_split.json
+# --- Nghien cuu khac, khong thuoc bai FJCAI (Joint KVCluster / WCCCT) --------
+/WCCC*.txt
+/Dan_y_*.md
+*WCCC*
+/value_aware_squeezed_project/scripts/ket_qua_vb_nogate/
+/SqueezedAttention-main/thu.jsonl
+
+# --- File nen ---
+*.tar.gz
+*.zip
+
+# --- Du lieu trung gian do co che (tao lai bang lay_tensor_vong2.py) ---------
+**/ket_qua_*.jsonl

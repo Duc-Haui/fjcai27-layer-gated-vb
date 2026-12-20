@@ -1,5 +1,5 @@
 [moc] pred_s{seed}_thr   [cau hinh] pred_E1_b0_g{gamma}_s{seed}-bn_thr_gl{layers}
-[root] /home/mtahackathon/Desktop/DucDang/SqueezedAttention-main/SqueezedAttention-main/LongBench
+[root] /home/mtahackathon/Desktop/DucDang/Boosting_FJCAI_2027/SqueezedAttention-main/LongBench
 [layers] 0-1  [seeds] ['0', '1', '2']  [muc nen] [70, 80, 90]
 O = hieu F1 (x100) cua cau hinh tru moc gamma=0, cung seed, trung binh 3 seed. Duong = tot hon.
 

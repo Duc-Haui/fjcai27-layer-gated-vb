@@ -1,7 +1,7 @@
 """
-Lay tensor that cho Buoc 1 va ghi ket_qua_buoc1.jsonl (dung do_tuong_quan_boost.py).
+Do co che (vong 2): lay tensor that, ghi ket_qua_vong2.jsonl; vong2_phan_tich.py tong hop thanh ket_qua_vong2.txt.
 
-Dat file nay o thu muc SqueezedAttention-main/ (cung cho offline_clustering.py), chay tu do.
+Dat o value_aware_squeezed_project/scripts/ (cung thu muc vong2_phan_tich.py), chay tu do.
 Quy trinh giong bai FJCAI:
   - nap model va cat prompt y het offline_clustering.py
   - buoc 0: forward toan bo prompt -> lay K, V tien to -> phan cum beta=0 (value_aware_kmeans,
@@ -11,8 +11,8 @@ Quy trinh giong bai FJCAI:
   - chi do, KHONG anh huong qua trinh sinh
 
 Vi du (AWQ, 20 tai lieu val dau tien, seed 0, giu 30% va 10%):
-  python lay_tensor_buoc1.py LLaMA-2-7B-32K --dataset qasper_val --limit 20 --seed 0 \
-      --keep 0.3 0.1 --load_awq --awq_model_path <duong_dan_awq> --out ket_qua_buoc1.jsonl
+  python lay_tensor_vong2.py LLaMA-2-7B-32K --dataset qasper_val --limit 20 --seed 0 \
+      --keep 0.3 0.1 --load_awq --awq_model_path <duong_dan_awq> --out ket_qua_vong2.jsonl
 """
 import argparse
 import json
@@ -23,7 +23,8 @@ import types
 import torch
 
 # ---- giong offline_clustering.py: custom transformers + bo qua model thieu cua autoawq ----
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "transformers", "src")))
+_SA = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "SqueezedAttention-main"))
+sys.path.insert(0, os.path.join(_SA, "transformers", "src"))
 
 
 class DummyRMSNorm:
@@ -49,7 +50,8 @@ from transformers import AutoTokenizer, LlamaForCausalLM, LlamaConfig  # noqa: E
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LB = None
-for p in (os.path.join(HERE, "value_aware_squeezed_project"),
+for p in (_SA, os.path.abspath(os.path.join(HERE, "..")),
+          os.path.join(HERE, "value_aware_squeezed_project"),
           os.path.join(HERE, "value_aware_squeezed_project", "scripts"),
           os.path.abspath(os.path.join(HERE, "..", "value_aware_squeezed_project")),
           os.path.abspath(os.path.join(HERE, "..", "value_aware_squeezed_project", "scripts"))):
@@ -68,7 +70,7 @@ assert "chi_goc" in inspect.signature(phan_tich).parameters, "vong2_phan_tich.py
 def tim_longbench(goi_y=None):
     """Tim thu muc LongBench/ (chua config/model2path.json) o cac cho hay gap."""
     ung_vien = [goi_y] if goi_y else []
-    ung_vien += [os.path.join(HERE, "LongBench"), os.path.join(os.getcwd(), "LongBench"),
+    ung_vien += [os.path.join(_SA, "LongBench"), os.path.join(HERE, "LongBench"), os.path.join(os.getcwd(), "LongBench"),
                  os.path.join(HERE, "..", "LongBench"),
                  os.path.join(HERE, "value_aware_squeezed_project", "LongBench"),
                  os.path.join(HERE, "..", "SqueezedAttention-main", "LongBench")]
@@ -135,7 +137,7 @@ def main():
     ap.add_argument("--device", type=int, default=0)
     ap.add_argument("--load_awq", action="store_true")
     ap.add_argument("--awq_model_path", type=str, default=None)
-    ap.add_argument("--out", type=str, default="ket_qua_buoc1.jsonl")
+    ap.add_argument("--out", type=str, default="ket_qua_vong2.jsonl")
     ap.add_argument("--longbench_dir", type=str, default=None,
                     help="thu muc LongBench/ (chua config/ va data_val/); mac dinh tu tim")
     args = ap.parse_args()
